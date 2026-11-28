@@ -1,4 +1,4 @@
-# EenieMeenie
+# ⋆.ೃ࿔.𖥔 ݁ ˖*:･༄ EenieMeenie ⋆.ೃ࿔.𖥔 ݁ ˖*:･༄
 
 A decision-making companion for Android, built with Flutter.
 Front-end only: no backend, no accounts, no internet needed. All scoring runs
