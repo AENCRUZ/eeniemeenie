@@ -1,8 +1,12 @@
+<div align="center">
+  
 # ⋆.ೃ࿔.𖥔 ݁ ˖*:･༄ EenieMeenie ⋆.ೃ࿔.𖥔 ݁ ˖*:･༄
 
-A decision-making companion for Android, built with Flutter.
+<i> <b> A decision-making companion for Android, built with Flutter.
 Front-end only: no backend, no accounts, no internet needed. All scoring runs
-on the device, and History is saved in local storage.
+on the device, and History is saved in local storage. </b> </i>
+
+</div>
 
 ## First-time setup
 
