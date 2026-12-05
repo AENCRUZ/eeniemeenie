@@ -27,6 +27,7 @@ dev_dependencies:
   # Generates the native Android splash screen. Run once:
   #   dart run flutter_native_splash:create
   flutter_native_splash: ^2.4.1
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -59,3 +60,16 @@ flutter_native_splash:
   ios: false
   web: false
   fullscreen: false
+
+# App launcher icon (Android only). Regenerate after changing assets/icon/:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/app_icon.png
+  # Android 8+ adaptive icon: the art sits on a background that matches its
+  # own edge colour, so launcher masks (circle, squircle) blend seamlessly.
+  adaptive_icon_background: "#3D3759"
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  # Padding is already in the foreground image.
+  adaptive_icon_foreground_inset: 0

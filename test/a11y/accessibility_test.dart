@@ -96,7 +96,8 @@ void main() {
   setUpAll(loadAppFonts);
 
   final screens = <String, (Widget Function(), DecisionFlow Function())>{
-    'Splash': (() => const SplashScreen(), _finished),
+    // A long timer keeps the splash on screen once its 2.3 s animation settles.
+    'Splash': (() => const SplashScreen(duration: Duration(minutes: 1)), _finished),
     'Home': (() => const HomeShell(), _finished),
     'Step 1': (() => const Step1Screen(), _finished),
     'Step 2': (() => const Step2Screen(), _finished),

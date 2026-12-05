@@ -13,6 +13,11 @@ abstract final class Illustrations {
   static const String emptyStateCloud = '$_dir/cloud_empty_state.svg';
   static const String starMascot = '$_dir/star_mascot.svg';
   static const String starMascotSleeping = '$_dir/star_mascot_sleeping.svg';
+
+  // The splash screen's dizzy star, in layers (see DizzyStar).
+  static const String starDizzyBody = '$_dir/star_dizzy_body.svg';
+  static const String starDizzyGlow = '$_dir/star_dizzy_glow.svg';
+  static const String starDizzyEye = '$_dir/star_dizzy_eye.svg';
 }
 
 /// Layered clouds at the bottom of every inner screen (yellow, pink, lilac, purple).

@@ -163,3 +163,27 @@ a yellow "New" tag; results note "Updated in your History (no duplicate)".
 - **Contrast:** secondary text is `#5D5478` (was `#6E6589`, only 3.8–3.9:1 on the lavender
   and pink cards). The over-100% total "110%" keeps the brand pink as designed; it is 2.8:1
   on the pale error box (3:1 needed for large text) and is left for the user to decide.
+
+## Splash animation (approved 2026-12-05)
+
+Approved from the canvas preview "EenieMeenie animated splash preview" (claude.ai).
+Layout, text and colours stay as `mockups/Splash.html`; only the star and the motion change.
+
+- **Star:** the dizzy star (spiral eyes, worried brows, wavy mouth, pink cheeks, dark
+  `#3D365C` outline, cream `#FDE8CC` border, soft `#FCD9A1` glow), redrawn as vectors from
+  the user's picture: `assets/illustrations/star_dizzy_body.svg`, `star_dizzy_glow.svg`,
+  `star_dizzy_eye.svg`. A 140 dp frame (glow included), centred where the mockup's 120 dp
+  star is, so the wordmark and tagline keep their places. Home keeps the smiling star.
+- **Timeline** (`lib/screens/splash_timeline.dart`), from the first frame:
+  - 0 ms: star already in place, as in the native splash (no jump).
+  - 0–470 ms: pop 100% → 112% (156 ms) → 95% (312 ms) → 100% (468 ms).
+  - 470–2000 ms: sway −8° → +7° → −6° → +4° → 0°, with a 4 dp float up and back.
+  - Throughout: spiral eyes turn once per 900 ms; glow breathes 55% → 100% → 55% every 1.3 s.
+  - 156–468 ms: wordmark fades in, rising 12 dp; 260–572 ms: tagline, same.
+  - Sparkles twinkle (70–100% size, 55–100% opacity, 1.6 s, staggered); dots hop 6 dp in a
+    wave (600 ms, 120 ms apart).
+  - 2000 ms: continues to Home with the existing 300 ms fade. The star cross-fades from dizzy
+    to smiling while it flies to Home (the Hero flight).
+- **Reduced motion:** the still mockup (everything in place, nothing moves).
+- **Native splash:** `assets/splash/*.png` show the same star at rest (glow 55%).
+- Not carried over from the preview: the 0.6 dp mouth wiggle (too small to see).

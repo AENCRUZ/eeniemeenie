@@ -1,7 +1,9 @@
 import 'package:eeniemeenie/main.dart';
 import 'package:eeniemeenie/screens/splash_screen.dart';
+import 'package:eeniemeenie/screens/splash_timeline.dart';
 import 'package:eeniemeenie/theme/app_colors.dart';
 import 'package:eeniemeenie/widgets/decorations.dart';
+import 'package:eeniemeenie/widgets/dizzy_star.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,7 +27,7 @@ void main() {
       expect(find.byType(SplashScreen), findsOneWidget);
       expect(find.text('Your decision-making companion.'), findsOneWidget);
       expect(find.bySemanticsLabel('EenieMeenie'), findsOneWidget);
-      expect(find.byType(StarMascot), findsOneWidget);
+      expect(find.byType(DizzyStar), findsOneWidget);
       expect(find.byType(Sparkle), findsNWidgets(4));
       expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, AppColors.darkPurple);
       // Nothing from Home yet.
@@ -101,7 +103,36 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('is a static picture: it ignores the system text size', (tester) async {
+    testWidgets('the words rise in after the star, which is there from the first frame', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(const MaterialApp(home: SplashScreen(duration: Duration(minutes: 1))));
+      double opacityOf(String text) =>
+          tester.widget<Opacity>(find.ancestor(of: find.text(text), matching: find.byType(Opacity)).first).opacity;
+
+      expect(find.byType(DizzyStar), findsOneWidget);
+      expect(opacityOf('Your decision-making companion.'), 0);
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(opacityOf('Your decision-making companion.'), 1);
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('with reduced motion it is the still mockup', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(
+        const MediaQuery(data: MediaQueryData(disableAnimations: true), child: MaterialApp(home: SplashScreen())),
+      );
+      final opacity = tester.widget<Opacity>(
+        find.ancestor(of: find.text('Your decision-making companion.'), matching: find.byType(Opacity)).first,
+      );
+      expect(opacity.opacity, 1);
+      await tester.pump(const Duration(milliseconds: 500));
+      final star = tester.widget<DizzyStar>(find.byType(DizzyStar));
+      expect(star.spin, 0);
+      expect(star.glow, DizzyStar.restingGlow);
+    });
+
+    testWidgets('it ignores the system text size', (tester) async {
       _phone(tester);
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearAllTestValues);
@@ -135,5 +166,46 @@ void main() {
         });
       }
     }
+  });
+
+  group('Splash animation timings (SplashPose)', () {
+    test('starts at rest, where the native splash star is', () {
+      final p = SplashPose.at(0);
+      expect(p.starScale, 1);
+      expect(p.starTurns, 0);
+      expect(p.starLift, 0);
+      expect(p.glow, closeTo(DizzyStar.restingGlow, 1e-9));
+      expect(p.wordmarkOpacity, 0);
+      expect(p.taglineOpacity, 0);
+    });
+
+    test('pops to 112%, dips to 95%, settles by 470 ms', () {
+      expect(SplashPose.at(156).starScale, closeTo(1.12, 1e-9));
+      expect(SplashPose.at(312).starScale, closeTo(0.95, 1e-9));
+      expect(SplashPose.at(468).starScale, closeTo(1, 1e-9));
+    });
+
+    test('sways -8, +7, -6, +4 degrees, then stops at 2 s', () {
+      expect(SplashPose.at(780).starTurns * 360, closeTo(-8, 1e-9));
+      expect(SplashPose.at(1092).starTurns * 360, closeTo(7, 1e-9));
+      expect(SplashPose.at(1404).starTurns * 360, closeTo(-6, 1e-9));
+      expect(SplashPose.at(1716).starTurns * 360, closeTo(4, 1e-9));
+      expect(SplashPose.at(2100).starTurns, 0);
+      expect(SplashPose.at(1248).starLift, closeTo(4, 1e-9));
+    });
+
+    test('eyes turn once every 900 ms; words are in by 470 and 570 ms', () {
+      expect(SplashPose.at(900).eyeSpin, closeTo(2 * 3.141592653589793, 1e-9));
+      expect(SplashPose.at(468).wordmarkOpacity, 1);
+      expect(SplashPose.at(572).taglineOpacity, 1);
+      expect(SplashPose.at(156).wordmarkRise, 12);
+    });
+
+    test('dots hop 6 dp in a wave, 120 ms apart', () {
+      final p = SplashPose.at(180);
+      expect(p.dotLifts[0], closeTo(6, 1e-9));
+      expect(p.dotLifts[1], closeTo(SplashPose.at(60).dotLifts[0], 1e-9));
+      expect(SplashPose.at(100).dotLifts[2], 0);
+    });
   });
 }

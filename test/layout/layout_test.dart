@@ -139,7 +139,8 @@ void main() {
   setUpAll(loadAppFonts);
 
   final screens = <String, _Build>{
-    'Splash': () => const SplashScreen(),
+    // A long timer keeps the splash on screen once its 2.3 s animation settles.
+    'Splash': () => const SplashScreen(duration: Duration(minutes: 1)),
     'Home': () => const HomeShell(),
     'History (empty)': () => const _EmptyHistory(),
     'History': () => HistoryScreen(navigationBar: EenieBottomNav(current: NavTab.history, onSelect: (_) {})),
